@@ -6,7 +6,7 @@ short: "Товаро-разтоварна дейност в цялата стр�
 image: /assets/img/tovaro-raztovarni.svg
 gallery: []               # снимки: ["/assets/img/snimka-1.jpg", "/assets/img/snimka-2.jpg"]
 unit: "часа"
-# Цена с ДДС в евро, например price: "4,50". Празно = „По запитване“.
+# Цена БЕЗ ДДС в евро, например price: "4,50". ДДС и „Общо“ се смятат сами. Празно = „По запитване“.
 options:
   - name: "Челен товарач"
     price: ""

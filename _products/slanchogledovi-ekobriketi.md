@@ -7,7 +7,7 @@ short: "Шнекови или пресовани, от слънчогледов�
 image: /assets/img/slanchogledovi-ekobriketi.svg
 gallery: []               # снимки: ["/assets/img/snimka-1.jpg", "/assets/img/snimka-2.jpg"]
 unit: "тона"
-# Цена с ДДС в евро, например price: "4,50". Празно = „По запитване“.
+# Цена БЕЗ ДДС в евро, например price: "4,50". ДДС и „Общо“ се смятат сами. Празно = „По запитване“.
 options:
   - name: "Шнекови"
     price: ""

@@ -58,6 +58,19 @@
 
   /* Продуктова страница */
   const buy = $('.buy');
+  if (buy) {
+    // Цена без ДДС, ДДС и общо за избрания вид и количество (сметките са в центове)
+    const rate = +$('.price').dataset.vat, eur = c => `${(c / 100).toLocaleString('bg-BG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+    const price = () => {
+      const o = $('input[name=opt]:checked', buy), qty = +$('#qty').value > 0 ? +$('#qty').value : 1;
+      const net = o.dataset.net ? Math.round(+o.dataset.net * qty) : null, vat = Math.round(net * rate / 100);
+      $('#p-for').textContent = `${num(qty)} × ${o.dataset.per}`;
+      $('#p-net').textContent = net === null ? 'По запитване' : eur(net);
+      $('#p-vat').textContent = net === null ? 'Според цената' : eur(vat);
+      $('#p-sum').textContent = net === null ? 'По запитване' : eur(net + vat);
+    };
+    buy.addEventListener('input', price); price();
+  }
   if (buy) buy.addEventListener('submit', e => {
     e.preventDefault();
     const o = $('input[name=opt]:checked', buy);

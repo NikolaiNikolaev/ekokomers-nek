@@ -14,9 +14,20 @@ layout: default
       <h1>{{ page.title }}</h1>
       {{ content }}
       <form class="buy" data-slug="{{ page.url }}" data-name="{{ page.title | escape }}">
-        <fieldset><legend>{% if page.options.size > 1 %}Изберете вид{% else %}Цена{% endif %}</legend>
-        {% for o in page.options %}<label class="opt"><input type="radio" name="opt" value="{{ o.name | escape }}" data-per="{{ o.per | escape }}"{% if forloop.first %} checked{% endif %}><span>{{ o.name }}</span><b>{% if o.price and o.price != "" %}{{ o.price }} € <small>за {{ o.per }}, с ДДС</small>{% else %}По запитване{% endif %}</b></label>
+        <fieldset><legend>{% if page.options.size > 1 %}Изберете вид{% else %}Вид{% endif %}</legend>
+        {% for o in page.options %}{% assign net = "" %}{% if o.price and o.price != "" %}{% assign net = o.price | append: "" | replace: " ", "" | replace: ",", "." | times: 100 | round %}{% endif %}{% if forloop.first %}{% assign first = net %}{% assign per = o.per %}{% endif %}<label class="opt"><input type="radio" name="opt" value="{{ o.name | escape }}" data-per="{{ o.per | escape }}" data-net="{{ net }}"{% if forloop.first %} checked{% endif %}><span>{{ o.name }}</span></label>
         {% endfor %}</fieldset>
+        <div class="price" data-vat="{{ site.vat_rate }}" aria-live="polite">
+          <p>Цена за <span id="p-for">1 × {{ per }}</span></p>
+          <dl>{% if first != "" %}{% assign vat = first | times: site.vat_rate | divided_by: 100.0 | round %}{% assign sum = first | plus: vat %}
+            <div><dt>Цена без ДДС</dt><dd id="p-net">{% include money.html c=first %}</dd></div>
+            <div><dt>ДДС ({{ site.vat_rate }}%)</dt><dd id="p-vat">{% include money.html c=vat %}</dd></div>
+            <div class="total"><dt>Общо:</dt><dd id="p-sum">{% include money.html c=sum %}</dd></div>{% else %}
+            <div><dt>Цена без ДДС</dt><dd id="p-net">По запитване</dd></div>
+            <div><dt>ДДС ({{ site.vat_rate }}%)</dt><dd id="p-vat">Според цената</dd></div>
+            <div class="total"><dt>Общо:</dt><dd id="p-sum">По запитване</dd></div>{% endif %}
+          </dl>
+        </div>
         <div class="order"><label for="qty">Количество<input id="qty" type="number" min="0.1" step="any" value="1"></label><button class="btn" type="submit">Добави към запитването</button></div>
       </form>
       {% if page.warning %}<p class="warn"><b>{{ page.warning_title }}</b> {{ page.warning }}</p>{% endif %}

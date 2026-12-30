@@ -12,8 +12,8 @@ indexing: false
 
 firm:
   name: "„Екокомерс-НЕК“ ООД"
-  phone: "0891 923 181"
-  phone_link: "+359891923181"
+  phone: "0897 923 181"
+  phone_link: "+359897923181"
   email: "ekokomersnek@gmail.com"
   eik: "125546442"
   vat: "BG125546442"
@@ -25,6 +25,9 @@ firm:
 
 # Код на формата от formspree.io (само частта след /f/). Докато е празно, формата отваря имейл програмата.
 formspree_id: ""
+
+# Ставка на ДДС в проценти. От нея се смятат ДДС и крайната цена на всеки продукт.
+vat_rate: 20
 
 collections:
   products:

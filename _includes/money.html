@@ -1,0 +1,1 @@
+{%- comment -%} Сума от центове във вид 4,50 € {%- endcomment -%}{%- assign eur = include.c | divided_by: 100 | floor -%}{%- assign ct = include.c | modulo: 100 | round -%}{{ eur }},{% if ct < 10 %}0{% endif %}{{ ct }}&nbsp;€
