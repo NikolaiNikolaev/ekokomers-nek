@@ -1,0 +1,14 @@
+<header id="top">
+  <div class="bar">
+    {% include logo.html %}
+    <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="menu">Меню</button>
+    <nav id="menu" aria-label="Основна навигация">
+      <a href="{{ '/produkti/' | relative_url }}"{% if page.section == "produkti" %} aria-current="page"{% endif %}>Продукти</a>
+      <a href="{{ '/uslugi/' | relative_url }}"{% if page.section == "uslugi" %} aria-current="page"{% endif %}>Услуги</a>
+      <a href="{{ '/proizvodstvo/' | relative_url }}"{% if page.section == "proizvodstvo" %} aria-current="page"{% endif %}>Производство</a>
+      <a href="{{ '/istoriya/' | relative_url }}"{% if page.section == "istoriya" %} aria-current="page"{% endif %}>История</a>
+      <a href="{{ '/kontakti/' | relative_url }}"{% if page.section == "kontakti" %} aria-current="page"{% endif %}>Контакти</a>
+    </nav>
+    <a class="btn ask" href="{{ '/kontakti/' | relative_url }}">Запитване <b class="ask-count" hidden>0</b></a>
+  </div>
+</header>

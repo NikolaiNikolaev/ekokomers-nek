@@ -1,0 +1,62 @@
+---
+layout: default
+section: nachalo
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1>Дървени екобрикети и въглища от производител</h1>
+    <p>Произвеждаме в Търговище от 1998 г. Гориво, строителни материали, транспорт и заваръчни услуги за дома и бизнеса.</p>
+    <div class="row"><a class="btn" href="{{ '/produkti/' | relative_url }}">Виж продуктите</a><a class="btn ghost" href="#kalkulator">Колко брикети ми трябват?</a></div>
+  </div>
+  <div class="wall" id="wall" role="img" aria-label="Илюстрация: подредени екобрикети, които се нажежават"></div>
+  <div class="comb" data-c="white" aria-hidden="true"></div>
+</section>
+
+<section class="band">
+  <div class="head"><h2>Какво предлагаме</h2><a href="{{ '/produkti/' | relative_url }}">Всички продукти</a></div>
+  <div class="cards">{% assign list = site.products | sort: "order" %}{% for p in list %}{% if p.featured %}{% include card.html p=p %}{% endif %}{% endfor %}</div>
+  <div class="comb" data-c="wood" aria-hidden="true"></div>
+</section>
+
+<section class="band wood" id="kalkulator">
+  <div class="calc">
+    <div data-rise>
+      <h2>Колко екобрикети заместват дървата ви?</h2>
+      <p>Изберете колко дърва горите за сезон. Сметката сравнява топлината, която дават дървата и брикетите.</p>
+      <label for="calc-m">Дърва за сезон: <output id="calc-m-out" for="calc-m">8</output> пространствени м³</label>
+      <input type="range" id="calc-m" min="1" max="25" value="8">
+      <label for="calc-t">Вид дърва</label>
+      <select id="calc-t"><option value="1900">Бук, дъб, габър</option><option value="1500">Бор, смърч, ела</option><option value="1200">Топола, върба</option></select>
+    </div>
+    <div class="result" aria-live="polite" data-rise>
+      <p class="big"><b id="calc-r"></b> екобрикети</p>
+      <div class="bars">
+        <div><span>Място за дървата</span><i><u id="bar-w" class="w"></u></i><b id="bar-wt"></b></div>
+        <div><span>Място за брикетите</span><i><u id="bar-b"></u></i><b id="bar-bt"></b></div>
+      </div>
+      <button class="btn" id="calc-add" type="button">Добави към запитването</button>
+      <p class="note">Ориентировъчно: 1 900, 1 500 или 1 200 kWh за пространствен м³ сухи дърва, 4,8 kWh/kg за брикетите и около 1 м³ за тон на палет.</p>
+    </div>
+  </div>
+  <div class="comb" data-c="pine" aria-hidden="true"></div>
+</section>
+
+<section class="band pine road-band">
+  <div class="head"><h2>Караме, товарим и заваряваме в цялата страна</h2><a href="{{ '/uslugi/' | relative_url }}">Всички услуги</a></div>
+  <ul class="svc">{% assign list = site.services | sort: "order" %}{% for p in list %}<li data-rise><a href="{{ p.url | relative_url }}"><b>{{ p.title }}</b><span>{{ p.short }}</span></a></li>{% endfor %}</ul>
+  <div class="road" aria-hidden="true">{% include truck.svg %}</div>
+  <div class="comb" data-c="white" aria-hidden="true"></div>
+</section>
+
+<section class="band">
+  <div class="head"><h2>От дървесината до палета</h2><a href="{{ '/proizvodstvo/' | relative_url }}">Към производството</a></div>
+  <div class="line">{% for s in site.data.process[0].steps %}<a href="{{ '/proizvodstvo/' | relative_url }}" data-rise><img src="{{ '/assets/img/step-' | append: s.art | append: '.svg' | relative_url }}" alt="" width="230" height="200" loading="lazy">{{ s.name }}</a>{% endfor %}</div>
+  <div class="comb" data-c="wood" aria-hidden="true"></div>
+</section>
+
+<section class="band wood">
+  <div class="split">
+    <div data-rise><h2>Всичко започва с трима души и една идея</h2><p>От една маса през 1990 г. до фирма, която топли домове в цялата страна. Скролвайте и вижте как се случи.</p><a class="btn" href="{{ '/istoriya/' | relative_url }}">Гледайте историята</a></div>
+    <a class="pic tale" href="{{ '/istoriya/' | relative_url }}" aria-label="Историята на фирмата"><img src="{{ '/assets/img/istoriya.svg' | relative_url }}" alt="" width="720" height="430" loading="lazy"></a>
+  </div>
+</section>

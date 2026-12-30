@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% if page.kind == "service" %}{% assign list = site.services | sort: "order" %}{% assign root = "Услуги" %}{% else %}{% assign list = site.products | sort: "order" %}{% assign root = "Продукти" %}{% endif -%}
+<section class="band">
+  <nav class="crumbs" aria-label="Път"><a href="{{ '/' | relative_url }}">Начало</a> / <a href="{{ '/' | append: page.section | append: '/' | relative_url }}">{{ root }}</a> / {{ page.title }}</nav>
+  <div class="prod">
+    <div>
+      <div class="pic shot"><img id="shot" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" width="800" height="600"></div>
+      {% if page.gallery.size > 0 %}<div class="thumbs" role="group" aria-label="Снимки"><button type="button" aria-pressed="true"><img src="{{ page.image | relative_url }}" alt="Изглед 1"></button>{% for g in page.gallery %}<button type="button" aria-pressed="false"><img src="{{ g | relative_url }}" alt="Изглед {{ forloop.index | plus: 1 }}"></button>{% endfor %}</div>
+      {% else %}<p class="note">Рисунка. Снимките предстоят.</p>{% endif %}
+    </div>
+    <div>
+      <h1>{{ page.title }}</h1>
+      {{ content }}
+      <form class="buy" data-slug="{{ page.url }}" data-name="{{ page.title | escape }}">
+        <fieldset><legend>{% if page.options.size > 1 %}Изберете вид{% else %}Цена{% endif %}</legend>
+        {% for o in page.options %}<label class="opt"><input type="radio" name="opt" value="{{ o.name | escape }}" data-per="{{ o.per | escape }}"{% if forloop.first %} checked{% endif %}><span>{{ o.name }}</span><b>{% if o.price and o.price != "" %}{{ o.price }} € <small>за {{ o.per }}, с ДДС</small>{% else %}По запитване{% endif %}</b></label>
+        {% endfor %}</fieldset>
+        <div class="order"><label for="qty">Количество<input id="qty" type="number" min="0.1" step="any" value="1"></label><button class="btn" type="submit">Добави към запитването</button></div>
+      </form>
+      {% if page.warning %}<p class="warn"><b>{{ page.warning_title }}</b> {{ page.warning }}</p>{% endif %}
+      <p>Имате въпрос? Обадете се на <a href="tel:{{ site.firm.phone_link }}">{{ site.firm.phone }}</a>.</p>
+    </div>
+  </div>
+  <div class="comb" data-c="wood" aria-hidden="true"></div>
+</section>
+<section class="band wood">
+  <div class="split top">
+    <div><h2>Характеристики</h2><table class="spec"><tbody>{% for s in page.specs %}<tr><th scope="row">{{ s[0] }}</th><td>{{ s[1] }}</td></tr>{% endfor %}</tbody></table></div>
+    <div><h2>{{ page.use_title }}</h2><ol class="uses">{% for u in page.use %}<li>{{ u }}</li>{% endfor %}</ol></div>
+  </div>
+  <div class="comb" data-c="white" aria-hidden="true"></div>
+</section>
+<section class="band">
+  <div class="head"><h2>Вижте още</h2><a href="{{ '/' | append: page.section | append: '/' | relative_url }}">{{ root }}: всички</a></div>
+  <div class="cards">{% assign n = 0 %}{% for p in list %}{% if p.url != page.url and n < 3 %}{% if page.kind == "service" or p.category == page.category or page.category != "heat" %}{% include card.html p=p %}{% assign n = n | plus: 1 %}{% endif %}{% endif %}{% endfor %}</div>
+</section>

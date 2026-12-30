@@ -1,0 +1,16 @@
+---
+layout: default
+title: Продукти
+section: produkti
+permalink: /produkti/
+description: "Екобрикети, пелети, дървени въглища, разпалка, вар, пясък, строителни материали и машини от Екокомерс-НЕК, Търговище."
+---
+<section class="band">
+  <h1>Продукти</h1>
+  <div class="tools">
+    <div class="chips" id="chips" role="group" aria-label="Филтър по категория"><button type="button" data-k="all" aria-pressed="true">Всички</button>{% for c in site.data.categories %}<button type="button" data-k="{{ c.key }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}</div>
+    <input type="search" id="find" placeholder="Търсене в продуктите" aria-label="Търсене в продуктите">
+  </div>
+  <div class="cards" id="catalog">{% assign list = site.products | sort: "order" %}{% for p in list %}{% include card.html p=p %}{% endfor %}</div>
+  <p id="none" hidden>Няма продукт с тези думи. Изчистете търсенето или <a href="{{ '/kontakti/' | relative_url }}">ни пишете какво ви трябва</a>.</p>
+</section>

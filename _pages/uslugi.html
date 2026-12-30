@@ -1,0 +1,16 @@
+---
+layout: default
+title: Услуги
+section: uslugi
+permalink: /uslugi/
+description: "Транспорт със самосвал, ТИР и бордови камион, челни товарачи, мотокари, заваръчни услуги и приемане на отпадъчна дървесина."
+---
+<section class="band pine road-band">
+  <h1>Услуги в цялата страна</h1>
+  <p class="lead">Собствена техника за превоз и товарене, заваръчна работилница и площадка за отпадъчна дървесина.</p>
+  <div class="road" aria-hidden="true">{% include truck.svg %}</div>
+  <div class="comb" data-c="white" aria-hidden="true"></div>
+</section>
+<section class="band">
+  <div class="rows">{% assign list = site.services | sort: "order" %}{% for p in list %}<a class="srow" href="{{ p.url | relative_url }}"><div class="pic"><img src="{{ p.image | relative_url }}" alt="" width="800" height="540" loading="lazy"></div><div data-rise><h2>{{ p.title }}</h2><p>{{ p.short }}</p><ul>{% for o in p.options %}<li>{{ o.name }}</li>{% endfor %}</ul><span class="btn">Към услугата</span></div></a>{% endfor %}</div>
+</section>

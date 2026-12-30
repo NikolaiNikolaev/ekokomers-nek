@@ -1,0 +1,10 @@
+<dl class="facts">
+<div><dt>Наименование</dt><dd>{{ site.firm.name }}</dd></div>
+<div><dt>ЕИК</dt><dd>{{ site.firm.eik }}, Търговски регистър към Агенцията по вписванията</dd></div>
+<div><dt>ДДС номер</dt><dd>{{ site.firm.vat }}</dd></div>
+<div><dt>Управител</dt><dd>{{ site.firm.manager }}</dd></div>
+<div><dt>Седалище и адрес на управление</dt><dd>{% include address.html seat=true %}</dd></div>
+<div><dt>Производствена база</dt><dd>{% include address.html %}</dd></div>
+<div><dt>Телефон</dt><dd><a href="tel:{{ site.firm.phone_link }}">{{ site.firm.phone }}</a></dd></div>
+<div><dt>Имейл</dt><dd><a href="mailto:{{ site.firm.email }}">{{ site.firm.email }}</a></dd></div>
+</dl>

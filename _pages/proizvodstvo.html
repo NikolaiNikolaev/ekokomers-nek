@@ -1,0 +1,21 @@
+---
+layout: default
+title: Производство
+section: proizvodstvo
+permalink: /proizvodstvo/
+description: "Как се произвеждат екобрикети и дървени въглища, стъпка по стъпка."
+---
+<section class="band pine">
+  <h1>Производство</h1>
+  <p class="lead">Базата ни е на околовръстния път на Търговище. Изберете продукт и скролвайте, за да минете през всяка стъпка.</p>
+  <div class="chips dark" id="proc" role="group" aria-label="Избор на производствен процес">{% for p in site.data.process %}<button type="button" data-p="{{ p.key }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ p.name }}</button>{% endfor %}</div>
+</section>
+{% for p in site.data.process %}<section class="run" id="run-{{ p.key }}"{% unless forloop.first %} hidden{% endunless %} aria-label="{{ p.name }}">
+  <div class="run-in"><ol class="track">{% for s in p.steps %}<li><img src="{{ '/assets/img/step-' | append: s.art | append: '.svg' | relative_url }}" alt="" width="230" height="200"><div><h2>{{ s.name }}</h2><p>{{ s.text }}</p></div></li>{% endfor %}</ol><div class="belt" aria-hidden="true"><i></i></div></div>
+</section>
+{% endfor %}<section class="band wood">
+  <div class="split">
+    <div data-rise><h2>Машините също са наша работа</h2><p>Освен гориво проектираме и изработваме нестандартни машини, възли и съдове за топлообмен. Познаваме ги от собственото си производство.</p><a class="btn" href="{{ '/produkti/nestandartni-mashini/' | relative_url }}">Машини по поръчка</a></div>
+    <div class="pic"><img src="{{ '/assets/img/nestandartni-mashini.svg' | relative_url }}" alt="Рисунка на преса за брикети" width="800" height="540" loading="lazy"></div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+<section class="band social" id="social">
+  <div class="split">
+    <div>
+      <h2>Питайте и поръчвайте и в социалните мрежи</h2>
+      <p>Абонирайте се, за да виждате първи новите количества, цени и доставки. Пишете ни съобщение с въпрос или поръчка и ще ви отговорим там.</p>
+    </div>
+    <ul class="nets">{% for s in site.data.social %}<li>{% if s.url != "" %}<a href="{{ s.url }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ s.icon }}"/></svg><span>{{ s.name }}<small>Последвайте ни</small></span></a>{% else %}<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ s.icon }}"/></svg><span>{{ s.name }}<small>Очаквайте скоро</small></span></div>{% endif %}</li>{% endfor %}</ul>
+  </div>
+</section>

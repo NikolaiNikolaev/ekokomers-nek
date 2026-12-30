@@ -1,0 +1,22 @@
+<footer>
+  <div class="foot">
+    <div>
+      {% include logo.html %}
+      <p>{{ site.firm.name }}<br>ЕИК {{ site.firm.eik }}<br>ДДС № {{ site.firm.vat }}</p>
+    </div>
+    <div><h2>Продукти</h2><ul>{% assign list = site.products | sort: "order" %}{% for p in list limit: 9 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}<li><a href="{{ '/produkti/' | relative_url }}">Всички продукти</a></li></ul></div>
+    <div><h2>Услуги</h2><ul>{% assign list = site.services | sort: "order" %}{% for p in list %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+      <h2 class="gap">Правна информация</h2><ul>
+      <li><a href="{{ '/poveritelnost/' | relative_url }}">Политика за поверителност</a></li>
+      <li><a href="{{ '/biskvitki/' | relative_url }}">Политика за бисквитки</a></li>
+      <li><a href="{{ '/obshti-usloviya/' | relative_url }}">Общи условия</a></li>
+      <li><a href="{{ '/danni-za-targovetsa/' | relative_url }}">Данни за търговеца</a></li></ul></div>
+    <div><h2>Контакти</h2><ul>
+      <li><a href="tel:{{ site.firm.phone_link }}">{{ site.firm.phone }}</a></li>
+      <li><a href="mailto:{{ site.firm.email }}">{{ site.firm.email }}</a></li>
+      <li>{% include address.html %}</li></ul></div>
+  </div>
+  <p class="draft">© {{ site.time | date: "%Y" }} {{ site.firm.name }}</p>
+</footer>
+<div class="dock"><a href="tel:{{ site.firm.phone_link }}">Обади се</a><a href="{{ '/kontakti/' | relative_url }}">Запитване <b class="ask-count" hidden>0</b></a></div>
+<div id="toast" role="status"></div>

@@ -1,0 +1,44 @@
+# ============================================================
+#  НАСТРОЙКИ НА САЙТА. Променят се само тук и важат навсякъде.
+# ============================================================
+title: Екокомерс-НЕК
+description: "Екобрикети, пелети, дървени въглища, строителни материали, транспорт и заваръчни услуги. Производител от Търговище."
+lang: bg
+url: "https://nikolainikolaev.github.io"
+baseurl: "/ekokomers-nek"      # при собствен домейн стойността става ""
+
+# false = Google не индексира сайта (докато се подготвя). true = сайтът е готов за търсачките.
+indexing: false
+
+firm:
+  name: "„Екокомерс-НЕК“ ООД"
+  phone: "0891 923 181"
+  phone_link: "+359891923181"
+  email: "ekokomersnek@gmail.com"
+  eik: "125546442"
+  vat: "BG125546442"
+  manager: "Красимир Николаев Николов"
+  base: "Търговище 7700, Околовръстен път, до разклона за кв. Бряг"
+  base_nav: "https://www.google.com/maps/dir/?api=1&destination=43.269081%2C26.587107&destination_place_id=ChIJV-UCywdDr0ARACOm5seEAy8"
+  seat: "Търговище 7700, ул. „Свети Климент Охридски“ № 11, вх. А, ет. 2, ап. 10"
+  seat_nav: "https://www.google.com/maps/dir/?api=1&destination=%D1%83%D0%BB.%20%D0%A1%D0%B2%D0%B5%D1%82%D0%B8%20%D0%9A%D0%BB%D0%B8%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9E%D1%85%D1%80%D0%B8%D0%B4%D1%81%D0%BA%D0%B8%2011%2C%20%D0%A2%D1%8A%D1%80%D0%B3%D0%BE%D0%B2%D0%B8%D1%89%D0%B5"
+
+# Код на формата от formspree.io (само частта след /f/). Докато е празно, формата отваря имейл програмата.
+formspree_id: ""
+
+collections:
+  products:
+    output: true
+    permalink: /produkti/:name/
+  services:
+    output: true
+    permalink: /uslugi/:name/
+
+defaults:
+  - scope: { path: "", type: "products" }
+    values: { layout: item, kind: product, section: produkti }
+  - scope: { path: "", type: "services" }
+    values: { layout: item, kind: service, section: uslugi }
+
+include: ["_pages"]
+exclude: ["README.md"]

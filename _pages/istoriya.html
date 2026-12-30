@@ -1,0 +1,22 @@
+---
+layout: default
+title: Историята ни
+section: istoriya
+permalink: /istoriya/
+description: "От трима души и една идея през 1990 г. до Екокомерс-НЕК днес."
+---
+<h1 class="sr">Историята на Екокомерс-НЕК</h1>
+<section class="story" id="story">
+  <div class="stage">{% include scene.svg %}</div>
+  <ol class="acts">{% for h in site.data.history %}<li><div class="act"><b>{{ h.year }}</b><h2>{{ h.title }}</h2><p>{{ h.text }}</p></div></li>{% endfor %}</ol>
+</section>
+<section class="band">
+  <h2>Фирмата днес</h2>
+  <div class="three">
+    <div data-rise><h3>Собствено производство</h3><p>Производствена база в Търговище и хора, които познават процеса от суровината до палета.</p></div>
+    <div data-rise><h3>Собствена техника</h3><p>Самосвал, ТИР, бордови камион, челни товарачи и мотокари. Работим в цялата страна.</p></div>
+    <div data-rise><h3>Узаконена площадка</h3><p>Приемаме отпадъчен дървен материал на площадка с документ, издаден от РИОСВ.</p></div>
+  </div>
+  <div class="comb" data-c="wood" aria-hidden="true"></div>
+</section>
+<section class="band wood"><h2>Фирмени данни</h2>{% include firm.html %}</section>

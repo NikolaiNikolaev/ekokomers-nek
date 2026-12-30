@@ -1,0 +1,4 @@
+- { key: heat, name: Отопление }
+- { key: bbq, name: Барбекю }
+- { key: build, name: Строителство }
+- { key: mach, name: Машини }

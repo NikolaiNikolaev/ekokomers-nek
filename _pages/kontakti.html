@@ -1,0 +1,32 @@
+---
+layout: default
+title: Контакти и запитване
+section: kontakti
+permalink: /kontakti/
+description: "Телефон, имейл, адрес с навигация и форма за запитване до Екокомерс-НЕК, Търговище."
+---
+<section class="band">
+  <h1>Контакти и запитване</h1>
+  <div class="contact">
+    <form id="form" novalidate>
+      <div id="basket"></div>
+      <div class="two"><p><label for="f-name">Име</label><input id="f-name" name="Име" autocomplete="name" required></p><p><label for="f-phone">Телефон</label><input id="f-phone" name="Телефон" type="tel" autocomplete="tel" required></p></div>
+      <div class="two"><p><label for="f-mail">Имейл (по желание)</label><input id="f-mail" name="email" type="email" autocomplete="email"></p><p><label for="f-town">Населено място за доставка</label><input id="f-town" name="Населено място" autocomplete="address-level2"></p></div>
+      <p><label for="f-msg">Съобщение</label><textarea id="f-msg" name="Съобщение" rows="4"></textarea></p>
+      <p class="trap" aria-hidden="true"><label for="f-gotcha">Не попълвайте</label><input id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></p>
+      <p class="check"><input type="checkbox" id="f-ok" required><label for="f-ok">Запознат/а съм с <a href="{{ '/poveritelnost/' | relative_url }}">Политиката за поверителност</a>.</label></p>
+      <button class="btn" type="submit">Изпрати запитване</button>
+      <p id="form-msg" class="msg" role="status"></p>
+      <p class="note">Запитването не ви задължава. Отговаряме с цена, наличност и срок.</p>
+    </form>
+    <aside>
+      <h2>Обадете се</h2>
+      <p><a class="tel" href="tel:{{ site.firm.phone_link }}">{{ site.firm.phone }}</a></p>
+      <h3>Имейл</h3>
+      <p><a href="mailto:{{ site.firm.email }}">{{ site.firm.email }}</a></p>
+      <h3>Производствена база</h3>
+      <p>{% include address.html %}</p>
+      <p><a class="btn" href="{{ site.firm.base_nav | escape }}" target="_blank" rel="noopener">Навигация до нас</a></p>
+    </aside>
+  </div>
+</section>
